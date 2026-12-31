@@ -308,12 +308,19 @@
 	const parts = $$(".side .parts a");
 	if (parts.length) {
 		const heads = parts.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
-		let waiting = false;
+		const list = $(".side .parts ul");
+		let waiting = false, last = -1;
 		const find = () => {
 			waiting = false;
 			const atEnd = innerHeight + scrollY > document.documentElement.scrollHeight - 60;
 			const here = atEnd ? heads.length - 1 : heads.findLastIndex((head) => head && head.getBoundingClientRect().top < innerHeight * 0.32);
 			parts.forEach((link, index) => link.classList.toggle("here", index === here));
+			if (here === last || here < 0) return;
+			last = here;
+			// A long list follows the reader.
+			const frame = list.getBoundingClientRect(), mark = parts[here].getBoundingClientRect();
+			if (mark.bottom > frame.bottom) list.scrollTop += mark.bottom - frame.bottom + 40;
+			if (mark.top < frame.top) list.scrollTop -= frame.top - mark.top + 40;
 		};
 		addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(find); } }, { passive: true });
 		find();
