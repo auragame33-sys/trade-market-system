@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-look="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All types – Player Market</title>
+<meta name="description" content="What the functions take and the events bring. In a Blueprint, break the pin apart, and you see these parts.">
+<meta name="theme-color" content="#0d1014">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All types – Player Market">
+<meta property="og:description" content="What the functions take and the events bring. In a Blueprint, break the pin apart, and you see these parts.">
+<link rel="canonical" href="https://auragame33-sys.github.io/trade-market-system/types.html">
+<meta property="og:url" content="https://auragame33-sys.github.io/trade-market-system/types.html">
+<meta property="og:image" content="https://auragame33-sys.github.io/trade-market-system/media/preview.jpg?v=4439af92">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon_small.png?v=1a76f6d5">
+<link rel="apple-touch-icon" href="media/icon.png?v=9a49f407">
+<link rel="stylesheet" href="site.css?v=8d75ae0b">
+<script>(r=>{try{r.className="js";r.dataset.look=localStorage.getItem("market.look")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.dataset.motion=localStorage.getItem("market.motion")||"on"}catch{}})(document.documentElement)</script>
+</head>
+<body class="inner" data-page="types" data-search="search.js?v=ba5cd257">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" stroke="none"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-tip" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.8 10.7c.8.7 1.3 1.6 1.3 2.3h5c0-.7.5-1.6 1.3-2.3A6 6 0 0 0 12 3Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol><symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16 9.6"/></symbol><symbol id="i-danger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></symbol><symbol id="i-common" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" stroke="none"/></symbol><symbol id="i-rare" viewBox="0 0 24 24"><path d="m12 1.5 10.5 10.5L12 22.5 1.5 12z" stroke="none"/></symbol><symbol id="i-epic" viewBox="0 0 24 24"><path d="m12 1.8 3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 18.1l-6.6 3.8L7 14.5l-5.6-5 7.5-.8z" stroke="none"/></symbol><symbol id="i-legendary" viewBox="0 0 24 24"><path d="M2 7l5 4 5-8 5 8 5-4-2.2 13H4.2z" stroke="none"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd447" stroke="#8a6400" stroke-width="1.6"/><path d="m12 6 1.8 3.9 4.2.5-3.1 2.8.9 4.2L12 15.3l-3.8 2.1.9-4.2L6 10.4l4.2-.5z" fill="#3a2c00" stroke="none"/></symbol></svg>
+<a class="skip" href="#content">Skip to the text</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="top"><div class="inner">
+<a class="brand" href="index.html"><img src="media/icon.png?v=9a49f407" alt="" width="36" height="36"><span>Player Market</span></a>
+<nav class="tabs" aria-label="Sections"><kbd>Q</kbd><a href="index.html">Start</a><a href="features.html">Features</a><a href="connect.html">Connect</a><a href="modes.html">Run it</a><a href="cheatsheet.html" aria-current="true">Look up</a><a href="help.html">Help</a><kbd>E</kbd></nav>
+<div class="tools"><button class="find" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="label">Search</span><kbd>/</kbd></button><button class="round switch-look" aria-label="Dark or light"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button><button class="round open-menu" aria-label="All pages"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+</div></header>
+<div class="frame">
+<nav class="shelf" aria-label="Look up"><h2>Look up</h2><a class="row common" href="cheatsheet.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Cheat sheet</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a>
+<a class="row rare" href="nodes.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="64" height="38" loading="lazy"><span><b>Functions</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a>
+<a class="row rare" href="events.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Events</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a>
+<a class="row common" href="answers.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Answers</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a>
+<a class="row common" href="settings.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Settings</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a>
+<a class="row common" href="theme.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>Theme</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a>
+<a class="row rare" href="types.html" aria-current="page"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="64" height="38" loading="lazy"><span><b>Types</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a>
+<a class="row rare" href="files.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>Files</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 3 min</small></span></a>
+<a class="row legendary" href="backend.html"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="64" height="38" loading="lazy"><span><b>Backend</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 8 min</small></span></a></nav>
+<main id="content">
+<div class="where"><a href="index.html">Player Market</a> <span>›</span> <a href="cheatsheet.html">Look up</a></div>
+<h1>All types</h1>
+<p class="lead">What the functions take and the events bring. In a Blueprint, break the pin apart, and you see these parts.</p>
+<div class="play-box" data-play="filter"><p>Type a part of a name, for example wallet</p></div>
+<h2 id="values-that-belong-together">Values that belong together<a class="anchor" href="#values-that-belong-together" aria-label="Link to this part">#</a></h2>
+<p>Structs. In a Blueprint, <b>Break</b> takes them apart.</p>
+<h3 id="fpmarketclaim">PMarket Claim<a class="anchor" href="#fpmarketclaim" aria-label="Link to this part">#</a></h3>
+<p>One item or one amount of coins that waits to be collected.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Claim Id</b></td><td data-head="Type">String</td><td>What Collect needs.</td></tr>
+<tr><td><b>Listing Id</b></td><td data-head="Type">String</td><td>The listing that this comes from.</td></tr>
+<tr><td><b>Coins</b></td><td data-head="Type">Integer64</td><td>0 when the claim is an item.</td></tr>
+<tr><td><b>Item</b></td><td data-head="Type"><a href="types.html#fpmarketitem">PMarket Item</a></td><td>The item that is waiting, or the item that the coins are about.</td></tr>
+<tr><td><b>Reason</b></td><td data-head="Type"><a href="types.html#epmarketclaimreason">EPMarketClaimReason</a></td><td>Why the player gets this.</td></tr>
+<tr><td><b>Created Ms</b></td><td data-head="Type">Integer64</td><td>When it arrived. Server time, in UTC milliseconds since 1 January 1970.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketClaim</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketevent">PMarket Event<a class="anchor" href="#fpmarketevent" aria-label="Link to this part">#</a></h3>
+<p>Something that happened to a player. The server keeps it until the player's game has shown it.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Event Id</b></td><td data-head="Type">Integer64</td><td>Later events have higher numbers.</td></tr>
+<tr><td><b>Type</b></td><td data-head="Type"><a href="types.html#epmarketeventtype">EPMarketEventType</a></td><td>What happened.</td></tr>
+<tr><td><b>Player Id</b></td><td data-head="Type">String</td><td>Who this is about. Empty on the player's own computer, where it is always them.</td></tr>
+<tr><td><b>Listing Id</b></td><td data-head="Type">String</td><td>The listing that it is about.</td></tr>
+<tr><td><b>Item Name</b></td><td data-head="Type">String</td><td>The item that it is about.</td></tr>
+<tr><td><b>Quantity</b></td><td data-head="Type">Integer</td><td>How many pieces of it.</td></tr>
+<tr><td><b>Price</b></td><td data-head="Type">Integer64</td><td>Price for a sale, the new highest bid for Outbid, the coins that a bidder gets back when a listing was cancelled, otherwise 0.</td></tr>
+<tr><td><b>Time Ms</b></td><td data-head="Type">Integer64</td><td>Server time, in UTC milliseconds since 1 January 1970.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketEvent</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketholdings">PMarket Holdings<a class="anchor" href="#fpmarketholdings" aria-label="Link to this part">#</a></h3>
+<p>What a player owns in global mode. Items that are for sale or wait in the claim inbox are not part of it.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Coins</b></td><td data-head="Type">Integer64</td><td>Coins free to spend.</td></tr>
+<tr><td><b>Locked Coins</b></td><td data-head="Type">Integer64</td><td>Coins the market holds behind the player's live bids.</td></tr>
+<tr><td><b>Items</b></td><td data-head="Type"><a href="types.html#fpmarketitem">list of PMarket Item</a></td><td>With the payload that the game gave each of them.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketHoldings</code> in <code class="whole">PMarketBackendServer.h</code>.</p>
+<h3 id="fpmarketitem">PMarket Item<a class="anchor" href="#fpmarketitem" aria-label="Link to this part">#</a></h3>
+<p>An item as the game describes it to the market.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Item Id</b></td><td data-head="Type">String</td><td>Identifies this one item or stack. Two items must never share an ID. Only a game that counts its stackable items by their type can use the Type Id here.</td></tr>
+<tr><td><b>Type Id</b></td><td data-head="Type">String</td><td>What kind of item it is. Items of the same type have comparable prices.</td></tr>
+<tr><td><b>Name</b></td><td data-head="Type">String</td><td>What players see and search for.</td></tr>
+<tr><td><b>Category</b></td><td data-head="Type">String</td><td>One of the categories in Project Settings &gt; Plugins &gt; Player Market Screens, so that the filter finds it.</td></tr>
+<tr><td><b>Rarity</b></td><td data-head="Type">Integer</td><td>From 0. The theme has a name, a color and a sign for each number.</td></tr>
+<tr><td><b>Rating</b></td><td data-head="Type">Integer</td><td>How good it is. Players can filter and sort by it. 0 when the game has no ratings.</td></tr>
+<tr><td><b>Tags</b></td><td data-head="Type">list of String</td><td>The game's own values that players may see and search for, for example &quot;Fire&quot; or &quot;Level 12&quot;.</td></tr>
+<tr><td><b>Icon</b></td><td data-head="Type">Texture 2D</td><td>For the market's screens.</td></tr>
+<tr><td><b>Stackable</b></td><td data-head="Type">Boolean</td><td>On for items whose pieces are all the same and are counted, such as bolts or potions. Then a player can sell some of them and keep the rest.</td></tr>
+<tr><td><b>Quantity</b></td><td data-head="Type">Integer</td><td>How many pieces this is: what the player holds, or what a listing sells together. Always 1 unless the item is stackable.</td></tr>
+<tr><td><b>Tradeable</b></td><td data-head="Type">Boolean</td><td>Off for an item that belongs to this player for good.</td></tr>
+<tr><td><b>Price Range</b></td><td data-head="Type"><a href="types.html#fpmarketpricerange">PMarket Price Range</a></td><td>The lowest and the highest price for one piece of this item. A narrow range makes it hard to move coins to a friend with a fake sale.</td></tr>
+<tr><td><b>Payload</b></td><td data-head="Type">String</td><td>Anything the game needs to build the item again for its next owner. The market keeps it and never sends it to players.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketItem</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketitempage">PMarket Item Page<a class="anchor" href="#fpmarketitempage" aria-label="Link to this part">#</a></h3>
+<p>One page of the items that a player could sell.</p>
+<div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Items</b></td><td><a href="types.html#fpmarketitem">list of PMarket Item</a></td><td>Without their payload.</td></tr>
+<tr><td><b>Has More</b></td><td>Boolean</td><td>There is a next page.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketItemPage</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketlistingpage">PMarket Listing Page<a class="anchor" href="#fpmarketlistingpage" aria-label="Link to this part">#</a></h3>
+<p>One page of listings.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Listings</b></td><td data-head="Type"><a href="types.html#fpmarketlistingview">list of PMarket Listing View</a></td><td>Up to 20 listings.</td></tr>
+<tr><td><b>Has More</b></td><td data-head="Type">Boolean</td><td>There is a next page.</td></tr>
+<tr><td><b>Server Time Ms</b></td><td data-head="Type">Integer64</td><td>Server time when the page was made, so that countdowns do not depend on the player's clock.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketListingPage</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketlistingview">PMarket Listing View<a class="anchor" href="#fpmarketlistingview" aria-label="Link to this part">#</a></h3>
+<p>A listing as one particular player sees it. Other players' IDs are never included.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Listing Id</b></td><td data-head="Type">String</td><td>What Place Bid, Buy Now and other functions need.</td></tr>
+<tr><td><b>Item</b></td><td data-head="Type"><a href="types.html#fpmarketitem">PMarket Item</a></td><td>What is for sale, with the number of pieces. All prices of the listing are for all of them together. The payload is never sent to players.</td></tr>
+<tr><td><b>State</b></td><td data-head="Type"><a href="types.html#epmarketlistingstate">EPMarketListingState</a></td><td>How the listing stands. Once everything is collected this still says Sold, Expired or Cancelled.</td></tr>
+<tr><td><b>Start Price</b></td><td data-head="Type">Integer64</td><td>The lowest first bid.</td></tr>
+<tr><td><b>Buy Now Price</b></td><td data-head="Type">Integer64</td><td>0 means that the listing has no Buy Now price.</td></tr>
+<tr><td><b>Highest Bid</b></td><td data-head="Type">Integer64</td><td>0 means no bids.</td></tr>
+<tr><td><b>Minimum Bid</b></td><td data-head="Type">Integer64</td><td>Lowest bid that would be accepted next, or 0 when nobody can bid higher.</td></tr>
+<tr><td><b>End Time Ms</b></td><td data-head="Type">Integer64</td><td>Server time, in UTC milliseconds since 1 January 1970.</td></tr>
+<tr><td><b>Is Mine</b></td><td data-head="Type">Boolean</td><td>This player is the seller.</td></tr>
+<tr><td><b>Is Highest Bidder</b></td><td data-head="Type">Boolean</td><td>This player has the highest bid, or bought the item.</td></tr>
+<tr><td><b>My Bid</b></td><td data-head="Type">Integer64</td><td>The highest bid this player made here, or 0. When they are not the highest bidder, they were outbid.</td></tr>
+<tr><td><b>Claim Id</b></td><td data-head="Type">String</td><td>What Collect needs to take the item of this listing out of the player's inbox. Empty when it does not wait there.</td></tr>
+<tr><td><b>Is Watched</b></td><td data-head="Type">Boolean</td><td>This player watches the listing.</td></tr>
+<tr><td><b>Can Relist</b></td><td data-head="Type">Boolean</td><td>This player's item was not sold and still waits in their inbox, so Relist can put it up for sale again.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketListingView</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketpriceday">PMarket Price Day<a class="anchor" href="#fpmarketpriceday" aria-label="Link to this part">#</a></h3>
+<p>All sales of one item type on one day.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Start Ms</b></td><td data-head="Type">Integer64</td><td>When the day began, in UTC milliseconds since 1 January 1970.</td></tr>
+<tr><td><b>Lowest</b></td><td data-head="Type">Float</td><td>The lowest price of one piece on this day.</td></tr>
+<tr><td><b>Average</b></td><td data-head="Type">Float</td><td>What one piece cost on average on this day.</td></tr>
+<tr><td><b>Highest</b></td><td data-head="Type">Float</td><td>The highest price of one piece on this day.</td></tr>
+<tr><td><b>Sales</b></td><td data-head="Type">Integer64</td><td>How many pieces were sold.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketPriceDay</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketpricerange">PMarket Price Range<a class="anchor" href="#fpmarketpricerange" aria-label="Link to this part">#</a></h3>
+<p>Lowest and highest price allowed for an item. The game sets it for one piece, however many pieces a listing has.</p>
+<div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Min</b></td><td>Integer64</td><td>The lowest start price.</td></tr>
+<tr><td><b>Max</b></td><td>Integer64</td><td>The highest price.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketPriceRange</code> in <code class="whole">PMarketTypes.h</code>.</p>
+<h3 id="fpmarketpricestep">PMarket Price Step<a class="anchor" href="#fpmarketpricestep" aria-label="Link to this part">#</a></h3>
+<p>Smallest price step used from a given price upwards.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>From Price</b></td><td data-head="Type">Integer64</td><td>First price that uses this step.</td></tr>
+<tr><td><b>Step</b></td><td data-head="Type">Integer64</td><td>Prices from here on must be a multiple of this number.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketPriceStep</code> in <code class="whole">PMarketTypes.h</code>.</p>
+<h3 id="fpmarketprices">PMarket Prices<a class="anchor" href="#fpmarketprices" aria-label="Link to this part">#</a></h3>
+<p>What items of one type cost now, and what they were sold for. Prices are for one piece and can have a fraction, because 50 pieces for 125 coins are 2.5 each.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Type Id</b></td><td data-head="Type">String</td><td>The type that was asked about.</td></tr>
+<tr><td><b>For Sale</b></td><td data-head="Type">Integer64</td><td>How many pieces are for sale now.</td></tr>
+<tr><td><b>Lowest Bid</b></td><td data-head="Type">Float</td><td>The lowest highest bid or start price among them, or 0.</td></tr>
+<tr><td><b>Lowest Buy Now</b></td><td data-head="Type">Float</td><td>The lowest Buy Now price among them, or 0.</td></tr>
+<tr><td><b>Last Sales</b></td><td data-head="Type"><a href="types.html#fpmarketsale">list of PMarket Sale</a></td><td>The last ten sales, newest first.</td></tr>
+<tr><td><b>Days</b></td><td data-head="Type"><a href="types.html#fpmarketpriceday">list of PMarket Price Day</a></td><td>The last 30 days, oldest first. Days without a sale are left out.</td></tr>
+<tr><td><b>Average</b></td><td data-head="Type">Float</td><td>Average price of all pieces sold in Days, or 0.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketPrices</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketreply">PMarket Reply<a class="anchor" href="#fpmarketreply" aria-label="Link to this part">#</a></h3>
+<p>Answer to one request.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Request Id</b></td><td data-head="Type">Guid</td><td>The same ID that the function returned when the player asked.</td></tr>
+<tr><td><b>Result</b></td><td data-head="Type"><a href="types.html#epmarketresult">EPMarketResult</a></td><td>Ok, or why nothing happened.</td></tr>
+<tr><td><b>Listing Id</b></td><td data-head="Type">String</td><td>The listing that the request was about. When something is for sale again, this is the new listing, or the first of the new ones.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketReply</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketruleset">PMarket Ruleset<a class="anchor" href="#fpmarketruleset" aria-label="Link to this part">#</a></h3>
+<p>Everything about the trading that a developer can choose.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Tax Basis Points</b></td><td data-head="Type">Integer</td><td>Seller tax in hundredths of a percent: 500 is 5%.</td></tr>
+<tr><td><b>Max Active Listings</b></td><td data-head="Type">Integer</td><td>Active listings one player may have at the same time.</td></tr>
+<tr><td><b>Max Quantity</b></td><td data-head="Type">Integer</td><td>Most pieces in one listing, for items that come in stacks, such as 50 bolts. A listing is always sold as a whole. With 1, players sell one piece at a time.</td></tr>
+<tr><td><b>Duration Hours</b></td><td data-head="Type">list of Integer</td><td>Listing lengths a seller can choose from, in hours.</td></tr>
+<tr><td><b>Price Steps</b></td><td data-head="Type"><a href="types.html#fpmarketpricestep">list of PMarket Price Step</a></td><td>Price steps, lowest first. The first one must start at 0.</td></tr>
+<tr><td><b>Extend on Late Bid</b></td><td data-head="Type">Boolean</td><td>When on, a bid close to the end gives other players more time.</td></tr>
+<tr><td><b>Late Bid Window Seconds</b></td><td data-head="Type">Integer</td><td>A bid with this many seconds left, or fewer, counts as late.</td></tr>
+<tr><td><b>Late Bid Extension Seconds</b></td><td data-head="Type">Integer</td><td>Seconds that a late bid adds.</td></tr>
+<tr><td><b>Auto Collect</b></td><td data-head="Type"><a href="types.html#epmarketautocollect">EPMarketAutoCollect</a></td><td>Items that go into the inventory of the game by themselves, as coins always do. The others wait in the inbox until the player collects them, and so does an item that the inventory refuses.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketRuleset</code> in <code class="whole">PMarketTypes.h</code>.</p>
+<h3 id="fpmarketsale">PMarket Sale<a class="anchor" href="#fpmarketsale" aria-label="Link to this part">#</a></h3>
+<p>One sale of the past.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Price</b></td><td data-head="Type">Integer64</td><td>What the buyer paid for all pieces together.</td></tr>
+<tr><td><b>Quantity</b></td><td data-head="Type">Integer</td><td>How many pieces were sold together.</td></tr>
+<tr><td><b>Time Ms</b></td><td data-head="Type">Integer64</td><td>Server time, in UTC milliseconds since 1 January 1970.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketSale</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketsearch">PMarket Search<a class="anchor" href="#fpmarketsearch" aria-label="Link to this part">#</a></h3>
+<p>What a player is looking for. Empty text and 0 mean &quot;any&quot;.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Name</b></td><td data-head="Type">String</td><td>Part of the item's name.</td></tr>
+<tr><td><b>Category</b></td><td data-head="Type">String</td><td>Exactly this category.</td></tr>
+<tr><td><b>Tags</b></td><td data-head="Type">list of String</td><td>Only items that have all of these, eight at most.</td></tr>
+<tr><td><b>Min Rarity</b></td><td data-head="Type">Integer</td><td>This rarity or a higher one.</td></tr>
+<tr><td><b>Min Rating</b></td><td data-head="Type">Integer</td><td>This rating or a higher one.</td></tr>
+<tr><td><b>Min Price</b></td><td data-head="Type">Integer64</td><td>Compared with the highest bid, or the start price when there are no bids. Like them, for all pieces of a listing together.</td></tr>
+<tr><td><b>Max Price</b></td><td data-head="Type">Integer64</td><td>Compared in the same way as Min Price.</td></tr>
+<tr><td><b>Sort</b></td><td data-head="Type"><a href="types.html#epmarketsort">EPMarketSort</a></td><td>The order of the listings.</td></tr>
+<tr><td><b>Page</b></td><td data-head="Type">Integer</td><td>First page is 0.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketSearch</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="fpmarketwallet">PMarket Wallet<a class="anchor" href="#fpmarketwallet" aria-label="Link to this part">#</a></h3>
+<p>A player's coins.</p>
+<div class="table"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><b>Available</b></td><td data-head="Type">Integer64</td><td>Coins in the game's own inventory, free to spend.</td></tr>
+<tr><td><b>Locked</b></td><td data-head="Type">Integer64</td><td>Coins the market holds behind the player's live bids.</td></tr>
+<tr><td><b>Waiting</b></td><td data-head="Type">Integer64</td><td>Coins in the claim inbox.</td></tr>
+<tr><td><b>Inbox Count</b></td><td data-head="Type">Integer</td><td>How many things are in the claim inbox. On Inbox brings the newest 50.</td></tr>
+<tr><td><b>May Trade</b></td><td data-head="Type">Boolean</td><td>Whether the game lets this player trade. Everyone can look around.</td></tr>
+<tr><td><b>Why Not</b></td><td data-head="Type">Text</td><td>What the player still has to do before they may trade, in the game's own words.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">FPMarketWallet</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h2 id="choices">Choices<a class="anchor" href="#choices" aria-label="Link to this part">#</a></h2>
+<p>Enums. In a Blueprint, <b>Switch on</b> has one way for each value.</p>
+<h3 id="epmarketaction">EPMarketAction<a class="anchor" href="#epmarketaction" aria-label="Link to this part">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>List</b></td><td>An item goes up for sale.</td></tr>
+<tr><td><b>Bid</b></td><td>A bid.</td></tr>
+<tr><td><b>Buy Now</b></td><td>The player buys at once.</td></tr>
+<tr><td><b>Cancel</b></td><td>The seller takes an item back.</td></tr>
+<tr><td><b>Collect</b></td><td>One thing moves from the inbox into the game.</td></tr>
+<tr><td><b>Collect All</b></td><td>Everything moves from the inbox into the game.</td></tr>
+<tr><td><b>Relist</b></td><td>Unsold items in the inbox go up for sale again.</td></tr>
+<tr><td><b>Clear Finished</b></td><td>Finished listings disappear from the player's own list.</td></tr>
+<tr><td><b>Watch</b></td><td>A listing goes on the watch list.</td></tr>
+<tr><td><b>Stop Watching</b></td><td>A listing leaves the watch list.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketAction</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="epmarketapplied">EPMarketApplied<a class="anchor" href="#epmarketapplied" aria-label="Link to this part">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Unknown</b></td><td>Cannot say yet, for example because the player's inventory is not loaded. The market asks again while they are connected. This is the first value, so that a path that forgets to answer says this and nothing is lost.</td></tr>
+<tr><td><b>No</b></td><td>Nothing with this transaction ID was saved.</td></tr>
+<tr><td><b>Yes</b></td><td>The change with this transaction ID was saved.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketApplied</code> in <code>PMarketInventoryAdapter.h</code>.</p>
+<h3 id="epmarketautocollect">EPMarketAutoCollect<a class="anchor" href="#epmarketautocollect" aria-label="Link to this part">#</a></h3>
+<p>Which items go into the inventory of the game by themselves.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Nothing</b></td><td>None. The player collects every item.</td></tr>
+<tr><td><b>Bought Items</b></td><td>What the player buys. Items that nobody bought wait in the inbox, where their owner can sell them again or take them back.</td></tr>
+<tr><td><b>All Items</b></td><td>What the player buys, and the player's own items that nobody bought.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketAutoCollect</code> in <code class="whole">PMarketTypes.h</code>.</p>
+<h3 id="epmarketclaimreason">EPMarketClaimReason<a class="anchor" href="#epmarketclaimreason" aria-label="Link to this part">#</a></h3>
+<p>Why something is in a player's claim inbox.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Won</b></td><td>The player bought the item.</td></tr>
+<tr><td><b>Returned</b></td><td>The player's own item came back, unsold or cancelled.</td></tr>
+<tr><td><b>Sold</b></td><td>Coins from a sale, after tax.</td></tr>
+<tr><td><b>Outbid</b></td><td>Coins from a bid that was beaten.</td></tr>
+<tr><td><b>Bid Released</b></td><td>Coins from a bid on a listing that an admin cancelled.</td></tr>
+<tr><td><b>Interrupted</b></td><td>Coins from a request that a server crash interrupted.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketClaimReason</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="epmarketeventtype">EPMarketEventType<a class="anchor" href="#epmarketeventtype" aria-label="Link to this part">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Listing Created</b></td><td>The player's item went on sale.</td></tr>
+<tr><td><b>Outbid</b></td><td>Another player bid more.</td></tr>
+<tr><td><b>Item Won</b></td><td>The player has bought an item. It waits in the inbox, or goes into the inventory by itself, as Auto Collect in the rules says.</td></tr>
+<tr><td><b>Item Sold</b></td><td>Somebody has bought the player's item.</td></tr>
+<tr><td><b>Listing Expired</b></td><td>Nobody has bought the player's item. It comes back in the same way.</td></tr>
+<tr><td><b>Listing Cancelled</b></td><td>An admin or the seller cancelled the listing. The highest bidder hears it too, with their own bid as the price.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketEventType</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="epmarketlistingstate">EPMarketListingState<a class="anchor" href="#epmarketlistingstate" aria-label="Link to this part">#</a></h3>
+<p>Where a listing is in its life. Sold, Expired and Cancelled are the three endings.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Preparing</b></td><td>Created, but the item has not been confirmed as locked yet.</td></tr>
+<tr><td><b>Active</b></td><td>Open for bids and Buy Now.</td></tr>
+<tr><td><b>Frozen</b></td><td>Paused by an admin. The remaining time is kept.</td></tr>
+<tr><td><b>Sold</b></td><td>Somebody has bought the item.</td></tr>
+<tr><td><b>Expired</b></td><td>The time was over, and nobody had bid.</td></tr>
+<tr><td><b>Cancelled</b></td><td>The seller or an admin has ended it.</td></tr>
+<tr><td><b>Closed</b></td><td>Ended, and everything it owed has been collected.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketListingState</code> in <code class="whole">PMarketTypes.h</code>.</p>
+<h3 id="epmarketlistkind">EPMarketListKind<a class="anchor" href="#epmarketlistkind" aria-label="Link to this part">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Search</b></td><td>The answer to Search.</td></tr>
+<tr><td><b>My Listings</b></td><td>What the player sells.</td></tr>
+<tr><td><b>My Bids</b></td><td>What the player bid on or watches.</td></tr>
+<tr><td><b>Inbox</b></td><td>The claim inbox and the wallet.</td></tr>
+<tr><td><b>My Items</b></td><td>Items the player could sell.</td></tr>
+<tr><td><b>Prices</b></td><td>What items of one type cost.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketListKind</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="epmarketloginstate">EPMarketLoginState<a class="anchor" href="#epmarketloginstate" aria-label="Link to this part">#</a></h3>
+<p>How far a player's login is, when the player IDs come from Epic Online Services or Steam.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Not Needed</b></td><td>The project settings take the player IDs from the inventory adapter.</td></tr>
+<tr><td><b>Logged Out</b></td><td>The player has not logged in to Epic Online Services yet, or has logged out. With Steam: the game has no connection to it.</td></tr>
+<tr><td><b>Checking</b></td><td>The player has logged in, and the market is checking it.</td></tr>
+<tr><td><b>Logged In</b></td><td>The market knows who the player is.</td></tr>
+<tr><td><b>Refused</b></td><td>The market did not accept the login: it was made up, too old or for another game.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketLoginState</code> in <code class="whole">PMarketLogin.h</code>.</p>
+<h3 id="epmarketresult">EPMarketResult<a class="anchor" href="#epmarketresult" aria-label="Link to this part">#</a></h3>
+<p>Answer to a market request. Anything except Ok means that nothing changed, with these exceptions: Still Processing, Interrupted, and for a player who collects also Inventory Refused and Storage Error.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Ok</b></td><td>It worked.</td></tr>
+<tr><td><b>Invalid Player</b></td><td>The server has no permanent ID for this player: log in to an online service, or override Get Player Id in the inventory adapter.</td></tr>
+<tr><td><b>No Market Access</b></td><td>The game does not let this player trade yet.</td></tr>
+<tr><td><b>Own Listing</b></td><td>Players cannot buy their own items.</td></tr>
+<tr><td><b>Not Seller</b></td><td>Only the seller can do this.</td></tr>
+<tr><td><b>Invalid Item</b></td><td>The player does not hold this item, or it is on the market already.</td></tr>
+<tr><td><b>Item Not Tradeable</b></td><td>The inventory adapter says that this item cannot be traded.</td></tr>
+<tr><td><b>Invalid Quantity</b></td><td>The seller does not hold that many pieces, or the rules do not allow that many in one listing.</td></tr>
+<tr><td><b>Too Many Listings</b></td><td>The player already has as many live listings as the rules allow.</td></tr>
+<tr><td><b>Invalid Duration</b></td><td>The rules do not have this number of hours.</td></tr>
+<tr><td><b>Invalid Price Range</b></td><td>The inventory adapter gave the item an impossible price range. Min must be 1 or more, and Max not less than Min.</td></tr>
+<tr><td><b>Start Price Out Of Range</b></td><td>The start price is outside the price range of the item.</td></tr>
+<tr><td><b>Buy Now Too Low</b></td><td>The Buy Now price must be higher than the start price.</td></tr>
+<tr><td><b>Invalid Amount</b></td><td>The bid or price is not a possible number of coins.</td></tr>
+<tr><td><b>Price Not on Step</b></td><td>The price does not fit the price steps of the rules.</td></tr>
+<tr><td><b>Bid Too Low</b></td><td>The bid is lower than the start price, or not high enough above the last bid.</td></tr>
+<tr><td><b>Above Maximum Price</b></td><td>The price is higher than the price range of the item allows.</td></tr>
+<tr><td><b>Not Enough Coins</b></td><td>The player does not have that many coins.</td></tr>
+<tr><td><b>No Buy Now Price</b></td><td>The seller has not set a Buy Now price.</td></tr>
+<tr><td><b>Listing Not Active</b></td><td>The listing is not open for bids, for example because it was sold a moment ago.</td></tr>
+<tr><td><b>Listing Frozen</b></td><td>An admin has paused the listing.</td></tr>
+<tr><td><b>Listing Ended</b></td><td>The time of the listing is over.</td></tr>
+<tr><td><b>Listing Not Ended</b></td><td>The listing still has time left.</td></tr>
+<tr><td><b>Has Bids</b></td><td>Somebody has bid already, so the seller cannot take the item back.</td></tr>
+<tr><td><b>Wrong State</b></td><td>This is not possible now, for example putting an item up for sale again that is not in the inbox any more.</td></tr>
+<tr><td><b>Market Closed</b></td><td>The market is not running, or there is no connection to it.</td></tr>
+<tr><td><b>Invalid Request</b></td><td>The request itself makes no sense.</td></tr>
+<tr><td><b>Too Many Requests</b></td><td>The player is sending requests too quickly.</td></tr>
+<tr><td><b>Unknown Listing</b></td><td>There is no listing with this ID.</td></tr>
+<tr><td><b>Unknown Claim</b></td><td>This is not in the player's inbox.</td></tr>
+<tr><td><b>Watch List Full</b></td><td>The player already watches as many listings as possible.</td></tr>
+<tr><td><b>Inventory Refused</b></td><td>The game's inventory said no, for example because it is full. After Collect All, some things may have fitted.</td></tr>
+<tr><td><b>Storage Error</b></td><td>The market file could not be saved, so this did not count. What a player wanted to collect may be in the inventory already, but nobody gets it twice.</td></tr>
+<tr><td><b>Still Processing</b></td><td>The request is not settled yet. Ask again with the same request ID.</td></tr>
+<tr><td><b>Interrupted</b></td><td>The server stopped in the middle of the request. Coins that were taken are back in the claim inbox.</td></tr>
+<tr><td><b>Nothing Happened</b></td><td>Answer to &quot;what happened to my request?&quot; when the server has no record of it: it never arrived, was refused, or could not be saved.</td></tr>
+<tr><td><b>Key Refused</b></td><td>The backend does not know this server's key, or somebody revoked it, or it has no admin rights.</td></tr>
+<tr><td><b>Daily Limit Reached</b></td><td>This server's key has already granted as many coins or items today as it may.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketResult</code> in <code class="whole">PMarketTypes.h</code>.</p>
+<h3 id="epmarketsort">EPMarketSort<a class="anchor" href="#epmarketsort" aria-label="Link to this part">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Ending Soon</b></td><td>The listings with the least time left first.</td></tr>
+<tr><td><b>Newest</b></td><td>The newest listings first.</td></tr>
+<tr><td><b>Price Low to High</b></td><td>The cheapest listings first.</td></tr>
+<tr><td><b>Price High to Low</b></td><td>The most expensive listings first.</td></tr>
+<tr><td><b>Rating High to Low</b></td><td>The best items first.</td></tr>
+<tr><td><b>Price Each Low to High</b></td><td>The listings with the cheapest pieces first, however many pieces they have.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketSort</code> in <code class="whole">PMarketServerTypes.h</code>.</p>
+<h3 id="epmarkettab">EPMarketTab<a class="anchor" href="#epmarkettab" aria-label="Link to this part">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><b>Browse</b></td><td>All listings, with filters.</td></tr>
+<tr><td><b>Sell</b></td><td>The player's items, and the form for a new listing.</td></tr>
+<tr><td><b>My Listings</b></td><td>What the player sells.</td></tr>
+<tr><td><b>My Bids</b></td><td>What the player has bid on, and what they watch.</td></tr>
+<tr><td><b>Inbox</b></td><td>Items and coins that wait for the player.</td></tr></tbody></table></div>
+<p>In C++: <code class="whole">EPMarketTab</code> in <code class="whole">PMarketUI.h</code>.</p>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Link to this part">#</a></h2>
+<nav class="pages" aria-label="Pages"><a class="row rare" href="nodes.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="96" height="54" loading="lazy"><span><b>All functions</b><small>The functions that use them</small></span><span class="time"><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint<br><b>1 min</b></span></a><a class="row rare" href="items.html"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="96" height="54" loading="lazy"><span><b>Describe your items</b><small>What to put into a PMarket Item</small></span><span class="time"><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint<br><b>7 min</b></span></a><a class="row legendary" href="cpp.html"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="96" height="54" loading="lazy"><span><b>C++</b><small>Work with them in C++</small></span><span class="time"><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert<br><b>8 min</b></span></a></nav>
+<nav class="turn" aria-label="Next pages"><a class="back" href="theme.html"><small>Back</small>All parts of a theme</a><a class="next" href="files.html"><small>Next</small>Files and folders</a></nav>
+</main>
+<aside class="side" aria-label="This page"><div class="itemcard rare"><img src="media/items/defaultitem.jpg?v=9e0287f8" alt="" width="640" height="320"><div class="name"><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint</small><b>Types</b></div><div class="rating"><b>1</b><small>MIN</small></div></div><nav class="parts" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#values-that-belong-together">Values that belong together</a></li><li><a href="#choices">Choices</a></li><li><a href="#next">Next</a></li></ul></nav><div class="progress" hidden><i></i><span></span></div></aside>
+</div>
+<footer class="foot"><div class="inner"><span>Player Market 1.0.0 by AuraGame · Unreal Engine 5.2, 5.3, 5.8 and 5.9</span><a href="support.html">Get help</a><a href="changes.html">What's new</a><span class="right"><button class="linklike switch-motion"></button> · <button class="linklike switch-keys"></button></span></div></footer>
+<div class="hints" aria-hidden="true"><span><kbd>Q</kbd><kbd>E</kbd>Sections</span><button class="find-2" tabindex="-1"><kbd>/</kbd>Search</button><button class="switch-look" tabindex="-1"><kbd>T</kbd>Dark or light</button></div>
+<dialog class="menu" aria-label="All pages"><div class="head"><b>All pages</b><button class="round close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><h2>Start</h2><a class="row common" href="index.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>Player Market</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a><a class="row common" href="quickstart.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Quick start</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 10 min</small></span></a><a class="row common" href="howitworks.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>How it works</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="tutorial.html"><img src="media/items/dustrunner250_small.jpg?v=ff6891be" alt="" width="64" height="38" loading="lazy"><span><b>Try everything once</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 15 min</small></span></a><a class="row common" href="example.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Example project</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 5 min</small></span></a><a class="row common" href="demo.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Demo</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><h2>Features</h2><a class="row common" href="features.html"><img src="media/items/razorwing1100_small.jpg?v=38b19ec5" alt="" width="64" height="38" loading="lazy"><span><b>All features</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="browse.html"><img src="media/items/nightjargt_small.jpg?v=11549346" alt="" width="64" height="38" loading="lazy"><span><b>Browse</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="sell.html"><img src="media/items/juniperhatch_small.jpg?v=3c1558c0" alt="" width="64" height="38" loading="lazy"><span><b>Sell</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 5 min</small></span></a><a class="row common" href="bids.html"><img src="media/items/ironclad900_small.jpg?v=5dce4800" alt="" width="64" height="38" loading="lazy"><span><b>Bids and Buy Now</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 5 min</small></span></a><a class="row common" href="prices.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="64" height="38" loading="lazy"><span><b>Prices</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="inbox.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Inbox</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="alerts.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Alerts</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="look.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>Look</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 6 min</small></span></a><a class="row common" href="controls.html"><img src="media/items/wheelbolt_small.jpg?v=949ca4a9" alt="" width="64" height="38" loading="lazy"><span><b>Controls</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><h2>Connect</h2><a class="row common" href="connect.html"><img src="media/items/forgedwheels_small.jpg?v=e7073ea2" alt="" width="64" height="38" loading="lazy"><span><b>What you need</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row rare" href="inventory.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Your inventory</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 15 min</small></span></a><a class="row rare" href="items.html"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="64" height="38" loading="lazy"><span><b>Your items</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 7 min</small></span></a><a class="row rare" href="players.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Players</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 5 min</small></span></a><a class="row epic" href="epic.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>Epic logins</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 20 min</small></span></a><a class="row epic" href="steam.html"><img src="media/items/ironclad900_small.jpg?v=5dce4800" alt="" width="64" height="38" loading="lazy"><span><b>Steam logins</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 10 min</small></span></a><a class="row rare" href="screens.html"><img src="media/items/dustrunner250_small.jpg?v=ff6891be" alt="" width="64" height="38" loading="lazy"><span><b>Screens</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 8 min</small></span></a><a class="row rare" href="blueprints.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Blueprint</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><a class="row rare" href="recipes.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Recipes</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><a class="row legendary" href="cpp.html"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="64" height="38" loading="lazy"><span><b>C++</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 8 min</small></span></a><h2>Run it</h2><a class="row common" href="modes.html"><img src="media/items/juniperhatch_small.jpg?v=3c1558c0" alt="" width="64" height="38" loading="lazy"><span><b>Two modes</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row rare" href="servermode.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>Server mode</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><a class="row epic" href="globalmode.html"><img src="media/items/razorwing1100_small.jpg?v=38b19ec5" alt="" width="64" height="38" loading="lazy"><span><b>Global mode</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 25 min</small></span></a><a class="row legendary" href="internet.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>On the internet</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 15 min</small></span></a><a class="row common" href="rules.html"><img src="media/items/wheelbolt_small.jpg?v=949ca4a9" alt="" width="64" height="38" loading="lazy"><span><b>Rules</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 6 min</small></span></a><a class="row common" href="security.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Security</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 6 min</small></span></a><a class="row epic" href="admin.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Admin tools</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 5 min</small></span></a><a class="row epic" href="speed.html"><img src="media/items/nightjargt_small.jpg?v=11549346" alt="" width="64" height="38" loading="lazy"><span><b>Speed</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 3 min</small></span></a><a class="row rare" href="release.html"><img src="media/items/forgedwheels_small.jpg?v=e7073ea2" alt="" width="64" height="38" loading="lazy"><span><b>Release</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><h2>Look up</h2><a class="row common" href="cheatsheet.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Cheat sheet</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a><a class="row rare" href="nodes.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="64" height="38" loading="lazy"><span><b>Functions</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a><a class="row rare" href="events.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Events</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a><a class="row common" href="answers.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Answers</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="settings.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Settings</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="theme.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>Theme</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row rare" href="types.html" aria-current="page"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="64" height="38" loading="lazy"><span><b>Types</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a><a class="row rare" href="files.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>Files</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 3 min</small></span></a><a class="row legendary" href="backend.html"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="64" height="38" loading="lazy"><span><b>Backend</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 8 min</small></span></a><h2>Help</h2><a class="row common" href="help.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Problems</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="faq.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Questions</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="limits.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Limits</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="changes.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>What's new</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a><a class="row common" href="support.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Get help</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a></dialog>
+<script src="site.js?v=4a314399"></script>
+<script src="play.js?v=a01535e2"></script>
+</body>
+</html>

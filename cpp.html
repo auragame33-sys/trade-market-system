@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-look="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ – Player Market</title>
+<meta name="description" content="Everything that you can do with Blueprint is also there for C++. Here are the modules, a finished inventory adapter, and how to ask the market.">
+<meta name="theme-color" content="#0d1014">
+<meta property="og:type" content="website">
+<meta property="og:title" content="C++ – Player Market">
+<meta property="og:description" content="Everything that you can do with Blueprint is also there for C++. Here are the modules, a finished inventory adapter, and how to ask the market.">
+<link rel="canonical" href="https://auragame33-sys.github.io/trade-market-system/cpp.html">
+<meta property="og:url" content="https://auragame33-sys.github.io/trade-market-system/cpp.html">
+<meta property="og:image" content="https://auragame33-sys.github.io/trade-market-system/media/preview.jpg?v=4439af92">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon_small.png?v=1a76f6d5">
+<link rel="apple-touch-icon" href="media/icon.png?v=9a49f407">
+<link rel="stylesheet" href="site.css?v=8d75ae0b">
+<script>(r=>{try{r.className="js";r.dataset.look=localStorage.getItem("market.look")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.dataset.motion=localStorage.getItem("market.motion")||"on"}catch{}})(document.documentElement)</script>
+</head>
+<body class="inner" data-page="cpp" data-search="search.js?v=ba5cd257">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" stroke="none"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-tip" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.8 10.7c.8.7 1.3 1.6 1.3 2.3h5c0-.7.5-1.6 1.3-2.3A6 6 0 0 0 12 3Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol><symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16 9.6"/></symbol><symbol id="i-danger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></symbol><symbol id="i-common" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" stroke="none"/></symbol><symbol id="i-rare" viewBox="0 0 24 24"><path d="m12 1.5 10.5 10.5L12 22.5 1.5 12z" stroke="none"/></symbol><symbol id="i-epic" viewBox="0 0 24 24"><path d="m12 1.8 3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 18.1l-6.6 3.8L7 14.5l-5.6-5 7.5-.8z" stroke="none"/></symbol><symbol id="i-legendary" viewBox="0 0 24 24"><path d="M2 7l5 4 5-8 5 8 5-4-2.2 13H4.2z" stroke="none"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd447" stroke="#8a6400" stroke-width="1.6"/><path d="m12 6 1.8 3.9 4.2.5-3.1 2.8.9 4.2L12 15.3l-3.8 2.1.9-4.2L6 10.4l4.2-.5z" fill="#3a2c00" stroke="none"/></symbol></svg>
+<a class="skip" href="#content">Skip to the text</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="top"><div class="inner">
+<a class="brand" href="index.html"><img src="media/icon.png?v=9a49f407" alt="" width="36" height="36"><span>Player Market</span></a>
+<nav class="tabs" aria-label="Sections"><kbd>Q</kbd><a href="index.html">Start</a><a href="features.html">Features</a><a href="connect.html" aria-current="true">Connect</a><a href="modes.html">Run it</a><a href="cheatsheet.html">Look up</a><a href="help.html">Help</a><kbd>E</kbd></nav>
+<div class="tools"><button class="find" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="label">Search</span><kbd>/</kbd></button><button class="round switch-look" aria-label="Dark or light"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button><button class="round open-menu" aria-label="All pages"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+</div></header>
+<div class="frame">
+<nav class="shelf" aria-label="Connect"><h2>Connect</h2><a class="row common" href="connect.html"><img src="media/items/forgedwheels_small.jpg?v=e7073ea2" alt="" width="64" height="38" loading="lazy"><span><b>What you need</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a>
+<a class="row rare" href="inventory.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Your inventory</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 15 min</small></span></a>
+<a class="row rare" href="items.html"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="64" height="38" loading="lazy"><span><b>Your items</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 7 min</small></span></a>
+<a class="row rare" href="players.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Players</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 5 min</small></span></a>
+<a class="row epic" href="epic.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>Epic logins</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 20 min</small></span></a>
+<a class="row epic" href="steam.html"><img src="media/items/ironclad900_small.jpg?v=5dce4800" alt="" width="64" height="38" loading="lazy"><span><b>Steam logins</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 10 min</small></span></a>
+<a class="row rare" href="screens.html"><img src="media/items/dustrunner250_small.jpg?v=ff6891be" alt="" width="64" height="38" loading="lazy"><span><b>Screens</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 8 min</small></span></a>
+<a class="row rare" href="blueprints.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Blueprint</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a>
+<a class="row rare" href="recipes.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Recipes</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a>
+<a class="row legendary" href="cpp.html" aria-current="page"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="64" height="38" loading="lazy"><span><b>C++</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 8 min</small></span></a></nav>
+<main id="content">
+<div class="where"><a href="index.html">Player Market</a> <span>›</span> <a href="connect.html">Connect</a></div>
+<h1>C++</h1>
+<p class="lead">Everything that you can do with Blueprint is also there for C++. Here are the modules, a finished inventory adapter, and how to ask the market.</p>
+<section class="short plain" aria-label="In short"><div class="points"><b>In short</b><ul><li>Add the modules, include the header, done</li>
+<li>The help text of each function is in its header</li>
+<li>A complete inventory adapter to copy</li></ul></div></section>
+<h2 id="modules">Modules<a class="anchor" href="#modules" aria-label="Link to this part">#</a></h2>
+<p>Add what you use to the <code class="whole">Build.cs</code> of your game:</p>
+<div class="codebox"><div class="file">MyGame.Build.cs</div><button class="copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><pre><code>PrivateDependencyModuleNames.AddRange(<span class="k">new</span> string[] { <span class="s">&quot;PlayerMarketCore&quot;</span>, <span class="s">&quot;PlayerMarketRuntime&quot;</span>, <span class="s">&quot;PlayerMarketUI&quot;</span> });</code></pre></div>
+<div class="table"><table class="list"><thead><tr><th scope="col">Module</th><th scope="col">What is in it</th></tr></thead><tbody><tr><td><code class="whole">PlayerMarketCore</code></td><td>Prices, rules and the project settings</td></tr>
+<tr><td><code class="whole">PlayerMarketRuntime</code></td><td>The player's side, the server's side, items and the inventory adapter</td></tr>
+<tr><td><code class="whole">PlayerMarketUI</code></td><td>The screens and the theme</td></tr>
+<tr><td><code class="whole">PlayerMarketBackend</code></td><td>Global mode: coins and items for game servers</td></tr></tbody></table></div>
+<p><code class="whole">PlayerMarketEOS</code> and <code class="whole">PlayerMarketSteam</code> check the logins. You never call them. Two more things: add <code class="whole">UMG</code> and <code class="whole">Slate</code> when you make widgets from the classes of the screens, and list <b>PlayerMarket</b> under <code class="whole">Plugins</code> in your <code class="whole">.uproject</code>. The editor does that for you when you switch the plugin on.</p>
+<h2 id="ask-the-market">Ask the market<a class="anchor" href="#ask-the-market" aria-label="Link to this part">#</a></h2>
+<div class="codebox"><div class="file">MyWidget.cpp</div><button class="copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><pre><code><span class="s">#include &quot;PMarketClient.h&quot;</span>
+
+<span class="k">void</span> <span class="t">UMyWidget</span>::NativeConstruct()
+{
+	Super::NativeConstruct();
+	<span class="k">if</span> (<span class="t">UPMarketClient</span>* Market = GetOwningLocalPlayer()-&gt;GetSubsystem&lt;<span class="t">UPMarketClient</span>&gt;())
+	{
+		Market-&gt;OnListings.AddUniqueDynamic(<span class="k">this</span>, &amp;<span class="t">UMyWidget</span>::ShowListings);
+
+		<span class="t">FPMarketSearch</span> Search;
+		Search.Category = <span class="s">TEXT(</span><span class="s">&quot;Car&quot;</span>);
+		Search.MaxPrice = <span class="n">5000</span>;
+		Market-&gt;Search(Search);
+	}
+}
+
+<span class="c">// In the header: UFUNCTION() void ShowListings(EPMarketListKind Kind, const FPMarketListingPage&amp; Page);</span>
+<span class="k">void</span> <span class="t">UMyWidget</span>::ShowListings(<span class="t">EPMarketListKind</span> Kind, <span class="k">const</span> <span class="t">FPMarketListingPage</span>&amp; Page)
+{
+	<span class="k">for</span> (<span class="k">const</span> <span class="t">FPMarketListingView</span>&amp; Listing : Page.Listings)
+	{
+		<span class="c">// Listing.Item.Name, Listing.HighestBid, Listing.MinimumBid ...</span>
+	}
+}</code></pre></div>
+<p>You ask, and the answer comes later through a delegate, never inside the call. <a href="blueprints.html#ask-and-listen-to-the-answer">How asking works</a> is the same as in Blueprint. The lists of all <a href="nodes.html">functions</a> and <a href="events.html">events</a> show the exact line for each of them.</p>
+<h2 id="inventory">An inventory in C++<a class="anchor" href="#inventory" aria-label="Link to this part">#</a></h2>
+<p>This class keeps everything in memory, so that you see the shape. Yours has to save it, in the place where the comment is.</p>
+<div class="codebox"><div class="file">MyInventory.h</div><button class="copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><pre><code>#pragma once
+
+<span class="s">#include &quot;PMarketInventoryAdapter.h&quot;</span>
+<span class="s">#include &quot;MyInventory.generated.h&quot;</span>
+
+<span class="t">USTRUCT</span>()
+<span class="k">struct</span> <span class="t">FMyPlayer</span>
+{
+	<span class="t">GENERATED_BODY</span>()
+
+	<span class="k">int64</span> Coins = <span class="n">1000</span>;
+	<span class="t">TMap</span>&lt;<span class="t">FString</span>, <span class="t">FPMarketItem</span>&gt; Items;
+	<span class="t">TSet</span>&lt;<span class="t">FString</span>&gt; Transactions;
+};
+
+<span class="t">UCLASS</span>()
+<span class="k">class</span> <span class="t">UMyInventory</span> : <span class="k">public</span> <span class="t">UPMarketInventoryAdapter</span>
+{
+	<span class="t">GENERATED_BODY</span>()
+
+<span class="k">public</span>:
+	<span class="k">virtual</span> <span class="k">bool</span> RemoveItem_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="k">const</span> <span class="t">FString</span>&amp; ItemId, <span class="k">int32</span> Quantity, <span class="k">const</span> <span class="t">FString</span>&amp; TransactionId) <span class="k">override</span>
+	{
+		<span class="t">FMyPlayer</span> Changed = Players.FindOrAdd(PlayerId);
+		<span class="t">FPMarketItem</span>* Item = Changed.Items.Find(ItemId);
+		<span class="k">if</span> (!Item || Item-&gt;Quantity &lt; Quantity)
+		{
+			<span class="k">return</span> <span class="k">false</span>;
+		}
+		Item-&gt;Quantity -= Quantity;
+		<span class="k">if</span> (Item-&gt;Quantity == <span class="n">0</span>)
+		{
+			Changed.Items.Remove(ItemId);
+		}
+		<span class="k">return</span> Save(PlayerId, Changed, TransactionId);
+	}
+
+	<span class="k">virtual</span> <span class="k">bool</span> AddItem_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="k">const</span> <span class="t">FPMarketItem</span>&amp; Item, <span class="k">const</span> <span class="t">FString</span>&amp; TransactionId) <span class="k">override</span>
+	{
+		<span class="t">FMyPlayer</span> Changed = Players.FindOrAdd(PlayerId);
+		<span class="c">// Stackable items have their type as ID here, so the pieces of the player are under the same one.</span>
+		<span class="k">if</span> (<span class="t">FPMarketItem</span>* Stack = Changed.Items.Find(Item.ItemId))
+		{
+			Stack-&gt;Quantity += Item.Quantity;
+		}
+		<span class="k">else</span>
+		{
+			Changed.Items.Add(Item.ItemId, Item);
+		}
+		<span class="k">return</span> Save(PlayerId, Changed, TransactionId);
+	}
+
+	<span class="k">virtual</span> <span class="k">bool</span> RemoveCoins_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="k">int64</span> Amount, <span class="k">const</span> <span class="t">FString</span>&amp; TransactionId) <span class="k">override</span>
+	{
+		<span class="t">FMyPlayer</span> Changed = Players.FindOrAdd(PlayerId);
+		Changed.Coins -= Amount;
+		<span class="k">return</span> Changed.Coins &gt;= <span class="n">0</span> &amp;&amp; Save(PlayerId, Changed, TransactionId);
+	}
+
+	<span class="k">virtual</span> <span class="k">bool</span> AddCoins_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="k">int64</span> Amount, <span class="k">const</span> <span class="t">FString</span>&amp; TransactionId) <span class="k">override</span>
+	{
+		<span class="t">FMyPlayer</span> Changed = Players.FindOrAdd(PlayerId);
+		Changed.Coins += Amount;
+		<span class="k">return</span> Save(PlayerId, Changed, TransactionId);
+	}
+
+	<span class="k">virtual</span> <span class="t">EPMarketApplied</span> WasApplied_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="k">const</span> <span class="t">FString</span>&amp; TransactionId) <span class="k">override</span>
+	{
+		<span class="k">return</span> Players.FindOrAdd(PlayerId).Transactions.Contains(TransactionId) ? <span class="t">EPMarketApplied</span>::Yes : <span class="t">EPMarketApplied</span>::No;
+	}
+
+	<span class="k">virtual</span> <span class="k">bool</span> DescribeItem_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="k">const</span> <span class="t">FString</span>&amp; ItemId, <span class="t">FPMarketItem</span>&amp; OutItem) <span class="k">override</span>
+	{
+		<span class="k">const</span> <span class="t">FPMarketItem</span>* Item = Players.FindOrAdd(PlayerId).Items.Find(ItemId);
+		<span class="k">if</span> (Item)
+		{
+			OutItem = *Item;
+		}
+		<span class="k">return</span> Item != <span class="k">nullptr</span>;
+	}
+
+	<span class="k">virtual</span> <span class="k">int64</span> GetCoins_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId) <span class="k">override</span>
+	{
+		<span class="k">return</span> Players.FindOrAdd(PlayerId).Coins;
+	}
+
+	<span class="k">virtual</span> <span class="t">TArray</span>&lt;<span class="t">FPMarketItem</span>&gt; GetItems_Implementation(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId) <span class="k">override</span>
+	{
+		<span class="t">TArray</span>&lt;<span class="t">FPMarketItem</span>&gt; Items;
+		Players.FindOrAdd(PlayerId).Items.GenerateValueArray(Items);
+		<span class="k">return</span> Items;
+	}
+
+<span class="k">private</span>:
+	<span class="c">/** Works on a copy, so that nothing has changed when saving fails. */</span>
+	<span class="k">bool</span> Save(<span class="k">const</span> <span class="t">FString</span>&amp; PlayerId, <span class="t">FMyPlayer</span>&amp; Changed, <span class="k">const</span> <span class="t">FString</span>&amp; TransactionId)
+	{
+		Changed.Transactions.Add(TransactionId);
+		<span class="c">// Write Changed to your file or database here, and return false if that does not work.</span>
+		Players.Add(PlayerId, Changed);
+		<span class="k">return</span> <span class="k">true</span>;
+	}
+
+	<span class="t">TMap</span>&lt;<span class="t">FString</span>, <span class="t">FMyPlayer</span>&gt; Players;
+};</code></pre></div>
+<p>Choose it in the project settings, or write it into the file:</p>
+<div class="codebox"><div class="file">Config/DefaultGame.ini</div><button class="copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><pre><code><span class="t">[/Script/PlayerMarketCore.PMarketSettings]</span>
+<span class="k">InventoryAdapter</span>=/Script/MyGame.MyInventory</code></pre></div>
+<p><a href="inventory.html#the-eight-functions">What each function has to do</a>, and above all <a href="inventory.html#the-one-rule">the one rule</a>.</p>
+<details class="more" id="why-does-it-work-on-a-copy"><summary>Why does it work on a copy?</summary><div class="inside"><p>Because <b>false</b> has to mean that nothing has changed. The functions change the copy, save it, and only then put it in the place of the old one. If saving fails, the copy is thrown away.</p></div></details>
+<h2 id="on-the-server">On the server<a class="anchor" href="#on-the-server" aria-label="Link to this part">#</a></h2>
+<div class="codebox"><button class="copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><pre><code><span class="s">#include &quot;PMarketSubsystem.h&quot;</span>
+<span class="s">#include &quot;PMarketText.h&quot;</span>
+
+<span class="t">UPMarketSubsystem</span>* Market = GetGameInstance()-&gt;GetSubsystem&lt;<span class="t">UPMarketSubsystem</span>&gt;();
+<span class="k">const</span> <span class="t">FPMarketReply</span> Reply = Market-&gt;ListItemAs(<span class="s">TEXT(</span><span class="s">&quot;computer 1&quot;</span>), ItemId, <span class="n">500</span>, <span class="n">900</span>, <span class="n">24</span>);
+<span class="k">if</span> (!Reply.IsOk())
+{
+	UE_LOG(LogTemp, Warning, <span class="s">TEXT(</span><span class="s">&quot;%s&quot;</span>), *<span class="t">UPMarketText</span>::GetResultText(Reply.Result).ToString());
+}</code></pre></div>
+<p>The functions for <a href="recipes.html#computer-players">computer players</a> and <a href="admin.html">admins</a> answer at once, because the market runs in the same program.</p>
+<details class="more" id="the-market-itself"><summary>The market itself</summary><div class="inside"><p><code class="whole">GetService()</code> of <code class="whole">UPMarketSubsystem</code> returns the market of this server, or null while it is closed and in global mode. Its header <code class="whole">PMarketService.h</code> has a few things that Blueprint does not have, for example <code class="whole">GetTaxTotal()</code>, all coins that the tax has taken, and <code class="whole">FindBookProblems()</code>, which checks the books on demand.</p></div></details>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this part">#</a></h2>
+<ul><li>The plugin is compiled together with your game. So packaging needs <a href="release.html#package-it">Visual Studio</a>, also for a project that has only Blueprints.</li>
+<li><code class="whole">FPMarketRules</code> in <code class="whole">PlayerMarketCore</code> has all trading rules as functions without any state. You can use them in your own tests.</li>
+<li>All times are milliseconds in UTC, and all numbers of coins are <code class="whole">int64</code>.</li>
+<li>Never call the market from inside a function of your inventory adapter. It is waiting for your answer at that moment.</li></ul>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Link to this part">#</a></h2>
+<nav class="pages" aria-label="Pages"><a class="row rare" href="inventory.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="96" height="54" loading="lazy"><span><b>Connect your inventory</b><small>What each function of the adapter has to do</small></span><span class="time"><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint<br><b>15 min</b></span></a><a class="row rare" href="nodes.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="96" height="54" loading="lazy"><span><b>All functions</b><small>All functions, with their C++ lines</small></span><span class="time"><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint<br><b>1 min</b></span></a><a class="row rare" href="types.html"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="96" height="54" loading="lazy"><span><b>All types</b><small>All structs and enums</small></span><span class="time"><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint<br><b>1 min</b></span></a></nav>
+<nav class="turn" aria-label="Next pages"><a class="back" href="recipes.html"><small>Back</small>Recipes</a><a class="next" href="modes.html"><small>Next</small>One market or many?</a></nav>
+</main>
+<aside class="side" aria-label="This page"><div class="itemcard legendary"><img src="media/items/v12engine.jpg?v=49090111" alt="" width="640" height="320"><div class="name"><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert</small><b>C++</b></div><div class="rating"><b>8</b><small>MIN</small></div></div><nav class="parts" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#modules">Modules</a></li><li><a href="#ask-the-market">Ask the market</a></li><li><a href="#inventory">An inventory in C++</a></li><li><a href="#on-the-server">On the server</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#next">Next</a></li></ul></nav><div class="progress" hidden><i></i><span></span></div></aside>
+</div>
+<footer class="foot"><div class="inner"><span>Player Market 1.0.0 by AuraGame · Unreal Engine 5.2, 5.3, 5.8 and 5.9</span><a href="support.html">Get help</a><a href="changes.html">What's new</a><span class="right"><button class="linklike switch-motion"></button> · <button class="linklike switch-keys"></button></span></div></footer>
+<div class="hints" aria-hidden="true"><span><kbd>Q</kbd><kbd>E</kbd>Sections</span><button class="find-2" tabindex="-1"><kbd>/</kbd>Search</button><button class="switch-look" tabindex="-1"><kbd>T</kbd>Dark or light</button></div>
+<dialog class="menu" aria-label="All pages"><div class="head"><b>All pages</b><button class="round close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><h2>Start</h2><a class="row common" href="index.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>Player Market</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a><a class="row common" href="quickstart.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Quick start</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 10 min</small></span></a><a class="row common" href="howitworks.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>How it works</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="tutorial.html"><img src="media/items/dustrunner250_small.jpg?v=ff6891be" alt="" width="64" height="38" loading="lazy"><span><b>Try everything once</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 15 min</small></span></a><a class="row common" href="example.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Example project</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 5 min</small></span></a><a class="row common" href="demo.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Demo</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><h2>Features</h2><a class="row common" href="features.html"><img src="media/items/razorwing1100_small.jpg?v=38b19ec5" alt="" width="64" height="38" loading="lazy"><span><b>All features</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="browse.html"><img src="media/items/nightjargt_small.jpg?v=11549346" alt="" width="64" height="38" loading="lazy"><span><b>Browse</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="sell.html"><img src="media/items/juniperhatch_small.jpg?v=3c1558c0" alt="" width="64" height="38" loading="lazy"><span><b>Sell</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 5 min</small></span></a><a class="row common" href="bids.html"><img src="media/items/ironclad900_small.jpg?v=5dce4800" alt="" width="64" height="38" loading="lazy"><span><b>Bids and Buy Now</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 5 min</small></span></a><a class="row common" href="prices.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="64" height="38" loading="lazy"><span><b>Prices</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="inbox.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Inbox</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="alerts.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Alerts</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="look.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>Look</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 6 min</small></span></a><a class="row common" href="controls.html"><img src="media/items/wheelbolt_small.jpg?v=949ca4a9" alt="" width="64" height="38" loading="lazy"><span><b>Controls</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><h2>Connect</h2><a class="row common" href="connect.html"><img src="media/items/forgedwheels_small.jpg?v=e7073ea2" alt="" width="64" height="38" loading="lazy"><span><b>What you need</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row rare" href="inventory.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Your inventory</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 15 min</small></span></a><a class="row rare" href="items.html"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="64" height="38" loading="lazy"><span><b>Your items</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 7 min</small></span></a><a class="row rare" href="players.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Players</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 5 min</small></span></a><a class="row epic" href="epic.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>Epic logins</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 20 min</small></span></a><a class="row epic" href="steam.html"><img src="media/items/ironclad900_small.jpg?v=5dce4800" alt="" width="64" height="38" loading="lazy"><span><b>Steam logins</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 10 min</small></span></a><a class="row rare" href="screens.html"><img src="media/items/dustrunner250_small.jpg?v=ff6891be" alt="" width="64" height="38" loading="lazy"><span><b>Screens</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 8 min</small></span></a><a class="row rare" href="blueprints.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Blueprint</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><a class="row rare" href="recipes.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Recipes</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><a class="row legendary" href="cpp.html" aria-current="page"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="64" height="38" loading="lazy"><span><b>C++</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 8 min</small></span></a><h2>Run it</h2><a class="row common" href="modes.html"><img src="media/items/juniperhatch_small.jpg?v=3c1558c0" alt="" width="64" height="38" loading="lazy"><span><b>Two modes</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row rare" href="servermode.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>Server mode</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><a class="row epic" href="globalmode.html"><img src="media/items/razorwing1100_small.jpg?v=38b19ec5" alt="" width="64" height="38" loading="lazy"><span><b>Global mode</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 25 min</small></span></a><a class="row legendary" href="internet.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>On the internet</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 15 min</small></span></a><a class="row common" href="rules.html"><img src="media/items/wheelbolt_small.jpg?v=949ca4a9" alt="" width="64" height="38" loading="lazy"><span><b>Rules</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 6 min</small></span></a><a class="row common" href="security.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Security</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 6 min</small></span></a><a class="row epic" href="admin.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Admin tools</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 5 min</small></span></a><a class="row epic" href="speed.html"><img src="media/items/nightjargt_small.jpg?v=11549346" alt="" width="64" height="38" loading="lazy"><span><b>Speed</b><small><svg class="gem" aria-hidden="true"><use href="#i-epic"/></svg>Server · 3 min</small></span></a><a class="row rare" href="release.html"><img src="media/items/forgedwheels_small.jpg?v=e7073ea2" alt="" width="64" height="38" loading="lazy"><span><b>Release</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 6 min</small></span></a><h2>Look up</h2><a class="row common" href="cheatsheet.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Cheat sheet</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a><a class="row rare" href="nodes.html"><img src="media/items/twinturbo_small.jpg?v=3cb7d277" alt="" width="64" height="38" loading="lazy"><span><b>Functions</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a><a class="row rare" href="events.html"><img src="media/items/sportexhaust_small.jpg?v=46538319" alt="" width="64" height="38" loading="lazy"><span><b>Events</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a><a class="row common" href="answers.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Answers</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="settings.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Settings</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="theme.html"><img src="media/items/dunecrest4x4_small.jpg?v=dc74b076" alt="" width="64" height="38" loading="lazy"><span><b>Theme</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row rare" href="types.html"><img src="media/items/defaultitem_small.jpg?v=9bf9efae" alt="" width="64" height="38" loading="lazy"><span><b>Types</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 1 min</small></span></a><a class="row rare" href="files.html"><img src="media/items/harvestpickup_small.jpg?v=a7f08465" alt="" width="64" height="38" loading="lazy"><span><b>Files</b><small><svg class="gem" aria-hidden="true"><use href="#i-rare"/></svg>Blueprint · 3 min</small></span></a><a class="row legendary" href="backend.html"><img src="media/items/v12engine_small.jpg?v=40f19cfd" alt="" width="64" height="38" loading="lazy"><span><b>Backend</b><small><svg class="gem" aria-hidden="true"><use href="#i-legendary"/></svg>Expert · 8 min</small></span></a><h2>Help</h2><a class="row common" href="help.html"><img src="media/items/toolbox_small.jpg?v=5c93bcc0" alt="" width="64" height="38" loading="lazy"><span><b>Problems</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="faq.html"><img src="media/items/breezescooter_small.jpg?v=eb644206" alt="" width="64" height="38" loading="lazy"><span><b>Questions</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 4 min</small></span></a><a class="row common" href="limits.html"><img src="media/items/fuelcan_small.jpg?v=37844c12" alt="" width="64" height="38" loading="lazy"><span><b>Limits</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 3 min</small></span></a><a class="row common" href="changes.html"><img src="media/items/embercoupe_small.jpg?v=33ee490b" alt="" width="64" height="38" loading="lazy"><span><b>What's new</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a><a class="row common" href="support.html"><img src="media/items/racehelmet_small.jpg?v=ea484a2f" alt="" width="64" height="38" loading="lazy"><span><b>Get help</b><small><svg class="gem" aria-hidden="true"><use href="#i-common"/></svg>Everyone · 2 min</small></span></a></dialog>
+<script src="site.js?v=4a314399"></script>
+</body>
+</html>

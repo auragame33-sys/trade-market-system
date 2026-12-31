@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://auragame33-sys.github.io/trade-market-system/sitemap.xml
